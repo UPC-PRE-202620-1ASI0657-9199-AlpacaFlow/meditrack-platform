@@ -6,6 +6,8 @@
 # so the services reach each other by container name instead of localhost.
 
 x-db: &db
+  # Times such as registeredAt are saved in Peru's local time, as the web application shows them
+  TZ: America/Lima
   SPRING_DATASOURCE_USERNAME: root
   SPRING_DATASOURCE_PASSWORD: admin
 
