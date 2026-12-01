@@ -79,6 +79,11 @@ public class MonitoringSteps {
         registerHeartRate(deviceId, 82);
     }
 
+    @Given("the device {long} has an alert")
+    public void theDeviceHasAnAlert(long deviceId) {
+        registerHeartRate(deviceId, 145);
+    }
+
     @Given("the notification service is not available")
     public void theNotificationServiceIsNotAvailable() {
         // services.notifications.url points to a port where nothing listens (application-test.properties)
@@ -123,6 +128,13 @@ public class MonitoringSteps {
         var savedAlert = alertRepository.findAll().getFirst();
         verify(externalNotificationService).notifyAlert(argThat(alert ->
                 alert.getId().equals(savedAlert.getId()) && alert.getDeviceId().equals(1L)));
+    }
+
+    @Then("the response should contain only the alerts of the device {long}")
+    public void theResponseShouldContainOnlyTheAlertsOfTheDevice(long deviceId) {
+        var alerts = json(response, List.class);
+        assertThat(alerts).hasSize(1);
+        assertThat(((Map<?, ?>) alerts.getFirst()).get("deviceId")).isEqualTo((int) deviceId);
     }
 
     @Then("the response should contain a list of measurements")
