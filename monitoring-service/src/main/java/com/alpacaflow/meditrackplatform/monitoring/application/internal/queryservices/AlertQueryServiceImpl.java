@@ -2,6 +2,7 @@ package com.alpacaflow.meditrackplatform.monitoring.application.internal.queryse
 
 import com.alpacaflow.meditrackplatform.monitoring.domain.model.aggregates.Alert;
 import com.alpacaflow.meditrackplatform.monitoring.domain.model.queries.GetAlertByIdQuery;
+import com.alpacaflow.meditrackplatform.monitoring.domain.model.queries.GetAllAlertsByDeviceIdQuery;
 import com.alpacaflow.meditrackplatform.monitoring.domain.model.queries.GetAllAlertsQuery;
 import com.alpacaflow.meditrackplatform.monitoring.domain.services.AlertQueryService;
 import com.alpacaflow.meditrackplatform.monitoring.infrastructure.persistence.jpa.repositories.AlertRepository;
@@ -33,5 +34,9 @@ public class AlertQueryServiceImpl implements AlertQueryService {
     public List<Alert> handle(GetAllAlertsQuery query) {
         return alertRepository.findAll();
     }
-}
 
+    @Override
+    public List<Alert> handle(GetAllAlertsByDeviceIdQuery query) {
+        return alertRepository.findAllByDeviceId(query.deviceId());
+    }
+}
