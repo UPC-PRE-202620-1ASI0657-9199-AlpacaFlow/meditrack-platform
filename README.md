@@ -20,11 +20,15 @@ This version of MediTrack Platform is divided into these bounded contexts:
 Requirements: Docker Desktop (no local JDK, Maven or MySQL needed).
 
 ```bash
-docker compose up --build -d     # MySQL + 6 microservices + API Gateway
+docker compose up --build -d     # MySQL + 6 microservices + API Gateway + web application
 docker compose ps                # all containers Up, mysql (healthy)
+./scripts/seed-demo.sh           # optional: demo clinic, relative, senior citizens and vital signs
 docker compose down              # stop (add -v to also delete the database volume)
 ```
 
+- Web application: http://localhost:4200 (built from the `main` branch of `meditrack-frontend`;
+  use `FRONTEND_CONTEXT=../meditrack-frontend` to build a local copy)
+- API Gateway: http://localhost:8080 — the microservices are only reachable through it
 End-to-end check of the running platform (sign-in, device, measurement, alert, notification):
 
 ```bash
@@ -40,6 +44,9 @@ build and `scripts/smoke-test.sh`.
 - API Gateway (only published port): http://localhost:8080
 - Unified Swagger UI: http://localhost:8080/swagger-ui.html
 - Health: http://localhost:8080/actuator/health
+
+`seed-demo.sh` prints the demo accounts (clinic administrator and relative, password `Demo1234`).
+The containers use Peru's time zone (`TZ=America/Lima`), so the times shown in the web are local.
 
 All services share the root `Dockerfile` (multi-stage: Maven build, JRE runtime).
 `docker-compose.yml` overrides each service's `application.properties` with environment
