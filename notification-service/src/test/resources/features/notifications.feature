@@ -8,12 +8,14 @@ Feature: Health alert notifications
     And the device 1 exists in the devices service
 
   # US39 - Recibir alertas de salud
+  @integration
   Scenario: Out-of-range measurement creates a notification
     When I send a POST request to "/api/v1/devices/1/measurements/heart-rate" with 145 bpm
     Then the response status should be 201
     And a new alert should appear in "/api/v1/alerts"
     And a notification with status "UNREAD" should appear in "/api/v1/notifications" for that alert
 
+  @integration
   Scenario: Measurement inside the safe range does not notify
     When I send a POST request to "/api/v1/devices/1/measurements/heart-rate" with 78 bpm
     Then the response status should be 201
@@ -43,6 +45,7 @@ Feature: Health alert notifications
     Then the response status should be 201
     And there should still be only one notification for the alert 1
 
+  @integration
   Scenario: The alert is saved even if the notification service is down
     Given the notification service is not available
     When I send a POST request to "/api/v1/devices/1/measurements/heart-rate" with 145 bpm

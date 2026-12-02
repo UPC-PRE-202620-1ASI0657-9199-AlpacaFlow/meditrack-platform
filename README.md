@@ -29,6 +29,19 @@ docker compose down              # stop (add -v to also delete the database volu
 - Web application: http://localhost:4200 (built from the `main` branch of `meditrack-frontend`;
   use `FRONTEND_CONTEXT=../meditrack-frontend` to build a local copy)
 - API Gateway: http://localhost:8080 — the microservices are only reachable through it
+End-to-end check of the running platform (sign-in, device, measurement, alert, notification):
+
+```bash
+./scripts/smoke-test.sh
+```
+
+## Continuous integration
+`.github/workflows/ci.yml` runs on every pull request and push to `development` and `main`:
+the unit and Cucumber acceptance tests of each microservice (`mvn test`), then the Docker Compose
+build and `scripts/smoke-test.sh`.
+
+
+- API Gateway (only published port): http://localhost:8080
 - Unified Swagger UI: http://localhost:8080/swagger-ui.html
 - Health: http://localhost:8080/actuator/health
 

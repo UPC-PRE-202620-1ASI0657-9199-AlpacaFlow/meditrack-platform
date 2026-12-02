@@ -8,7 +8,7 @@ Feature: Organization management
 
   # TS1 - Register organization
   Scenario: Organization registered successfully
-    When I send a POST request to "/api/v1/organizations" with a name, address and email
+    When I send a POST request to "/api/v1/organizations" with a name and a type
     Then the response status should be 201
     And the response should contain the new organization id
 

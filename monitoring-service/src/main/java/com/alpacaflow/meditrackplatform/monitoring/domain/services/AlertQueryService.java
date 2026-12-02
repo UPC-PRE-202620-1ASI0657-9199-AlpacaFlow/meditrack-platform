@@ -2,6 +2,7 @@ package com.alpacaflow.meditrackplatform.monitoring.domain.services;
 
 import com.alpacaflow.meditrackplatform.monitoring.domain.model.aggregates.Alert;
 import com.alpacaflow.meditrackplatform.monitoring.domain.model.queries.GetAlertByIdQuery;
+import com.alpacaflow.meditrackplatform.monitoring.domain.model.queries.GetAllAlertsByDeviceIdQuery;
 import com.alpacaflow.meditrackplatform.monitoring.domain.model.queries.GetAllAlertsQuery;
 
 import java.util.List;
@@ -27,5 +28,7 @@ public interface AlertQueryService {
      * @see GetAllAlertsQuery
      */
     List<Alert> handle(GetAllAlertsQuery query);
+
+    List<Alert> handle(GetAllAlertsByDeviceIdQuery query);
 }
 
