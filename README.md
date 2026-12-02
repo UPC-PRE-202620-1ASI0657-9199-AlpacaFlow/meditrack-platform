@@ -25,6 +25,18 @@ docker compose ps                # all containers Up, mysql (healthy)
 docker compose down              # stop (add -v to also delete the database volume)
 ```
 
+End-to-end check of the running platform (sign-in, device, measurement, alert, notification):
+
+```bash
+./scripts/smoke-test.sh
+```
+
+## Continuous integration
+`.github/workflows/ci.yml` runs on every pull request and push to `development` and `main`:
+the unit and Cucumber acceptance tests of each microservice (`mvn test`), then the Docker Compose
+build and `scripts/smoke-test.sh`.
+
+
 - API Gateway (only published port): http://localhost:8080
 - Unified Swagger UI: http://localhost:8080/swagger-ui.html
 - Health: http://localhost:8080/actuator/health
