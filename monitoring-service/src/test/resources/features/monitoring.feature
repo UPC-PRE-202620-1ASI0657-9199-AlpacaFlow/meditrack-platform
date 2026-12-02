@@ -35,6 +35,14 @@ Feature: Vital signs monitoring
     Then the response status should be 201
     And a new alert should appear in "/api/v1/alerts"
 
+  Scenario: Alerts of one smart patch are listed
+    Given the device 2 exists in the devices service
+    And the device 1 has an alert
+    And the device 2 has an alert
+    When I send a GET request to "/api/v1/alerts/device/1"
+    Then the response status should be 200
+    And the response should contain only the alerts of the device 1
+
   # TS24 - Query heart rate
   Scenario: Heart rate history listed successfully
     Given the device 1 has heart rate measurements
