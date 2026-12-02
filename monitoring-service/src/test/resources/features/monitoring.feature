@@ -24,6 +24,17 @@ Feature: Vital signs monitoring
     Then the response status should be 201
     And a new alert should appear in "/api/v1/alerts"
 
+  Scenario: The new alert is sent to the notification service
+    When I send a POST request to "/api/v1/devices/1/measurements/heart-rate" with 145 bpm
+    Then the response status should be 201
+    And the alert should be sent to the notification service
+
+  Scenario: The alert is saved even if the notification service is down
+    Given the notification service is not available
+    When I send a POST request to "/api/v1/devices/1/measurements/heart-rate" with 145 bpm
+    Then the response status should be 201
+    And a new alert should appear in "/api/v1/alerts"
+
   # TS24 - Query heart rate
   Scenario: Heart rate history listed successfully
     Given the device 1 has heart rate measurements
