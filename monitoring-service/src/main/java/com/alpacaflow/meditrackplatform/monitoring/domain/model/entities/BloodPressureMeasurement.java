@@ -16,6 +16,12 @@ import lombok.Setter;
 @Entity
 @DiscriminatorValue("BLOOD_PRESSURE")
 public class BloodPressureMeasurement extends Measurement {
+    /**
+     * Safe range of the diastolic pressure (mmHg). The embedded threshold (90-180) applies to the
+     * systolic pressure; using it for the diastolic made a normal 120/80 reading raise an alert.
+     */
+    static final BloodPressureThreshold DIASTOLIC_THRESHOLD = new BloodPressureThreshold(60, 110);
+
     private int diastolic;
     private int systolic;
 
@@ -35,15 +41,15 @@ public class BloodPressureMeasurement extends Measurement {
     }
 
     /**
-     * Check if diastolic value surpasses the threshold
+     * Check if diastolic value surpasses its own threshold (60-110 mmHg)
      * @return true if diastolic value is outside safe range
      */
     public boolean diastolicSurpassesThreshold() {
-        return threshold.isViolatedBy(diastolic);
+        return DIASTOLIC_THRESHOLD.isViolatedBy(diastolic);
     }
 
     /**
-     * Check if systolic value surpasses the threshold
+     * Check if systolic value surpasses the threshold (90-180 mmHg)
      * @return true if systolic value is outside safe range
      */
     public boolean systolicSurpassesThreshold() {
