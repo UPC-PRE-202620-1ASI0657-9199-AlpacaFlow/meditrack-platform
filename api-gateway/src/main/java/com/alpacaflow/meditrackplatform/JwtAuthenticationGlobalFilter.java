@@ -19,7 +19,7 @@ import java.util.List;
 
 /**
  * Validates the JWT of every request before it is routed to a microservice.
- * <p>Public paths (sign-in, sign-up, mock users, documentation and health) are let through.
+ * <p>Public paths (sign-in, sign-up, mock users, catalog of plans, documentation and health) are let through.
  * Any other request must carry a valid {@code Authorization: Bearer <token>} header issued by
  * the IAM Service; otherwise the gateway answers 401 and the request never reaches the
  * microservices. The original header is forwarded unchanged, so each microservice can still
@@ -33,6 +33,8 @@ public class JwtAuthenticationGlobalFilter implements GlobalFilter, Ordered {
 
     private static final List<String> PUBLIC_PATHS = List.of(
             "/api/v1/authentication/**",
+            "/api/v1/plans",
+            "/api/v1/plans/**",
             "/temp-api/v1/users/**",
             "/*/v3/api-docs/**",
             "/v3/api-docs/**",

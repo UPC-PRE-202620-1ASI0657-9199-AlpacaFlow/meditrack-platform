@@ -12,6 +12,8 @@ services:
     url: ${MONITORING_SERVICE_URL}
   notifications:
     url: ${NOTIFICATIONS_SERVICE_URL}
+  subscriptions:
+    url: ${SUBSCRIPTIONS_SERVICE_URL}
 
 authorization:
   jwt:

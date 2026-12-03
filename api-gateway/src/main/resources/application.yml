@@ -62,6 +62,12 @@ spring:
               predicates:
                 - Path=/api/v1/notifications/**
 
+            # ---------- Subscriptions (plans and user subscriptions) ----------
+            - id: subscription-service
+              uri: ${services.subscriptions.url}
+              predicates:
+                - Path=/api/v1/plans/**,/api/v1/subscriptions/**
+
             # ---------- Relatives ----------
             - id: relatives-service
               uri: ${services.relatives.url}
@@ -106,6 +112,13 @@ spring:
               filters:
                 - RewritePath=/notification-service/(?<segment>.*), /$\{segment}
                 - PreserveHostHeader
+            - id: subscription-service-docs
+              uri: ${services.subscriptions.url}
+              predicates:
+                - Path=/subscription-service/v3/api-docs
+              filters:
+                - RewritePath=/subscription-service/(?<segment>.*), /$\{segment}
+                - PreserveHostHeader
             - id: relatives-service-docs
               uri: ${services.relatives.url}
               predicates:
@@ -128,6 +141,8 @@ services:
     url: http://localhost:8085
   notifications:
     url: http://localhost:8086
+  subscriptions:
+    url: http://localhost:8087
 
 # Same secret as iam-service: the gateway only validates tokens, it does not issue them
 authorization:
@@ -153,6 +168,8 @@ springdoc:
         url: /monitoring-service/v3/api-docs
       - name: notification-service
         url: /notification-service/v3/api-docs
+      - name: subscription-service
+        url: /subscription-service/v3/api-docs
 
 # Health endpoint used as execution evidence: http://localhost:8080/actuator/health
 management:
