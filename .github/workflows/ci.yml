@@ -29,6 +29,7 @@ jobs:
           - relatives-service
           - monitoring-service
           - notification-service
+          - subscription-service
           - api-gateway
     steps:
       - uses: actions/checkout@v4

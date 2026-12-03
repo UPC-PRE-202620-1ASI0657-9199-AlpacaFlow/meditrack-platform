@@ -1,4 +1,4 @@
-# MediTrack platform: MySQL + 6 microservices + API Gateway + web application.
+# MediTrack platform: MySQL + 7 microservices + API Gateway + web application.
 # Run: docker compose up --build
 #   Web application:  http://localhost:4200
 #   API Gateway:      http://localhost:8080/swagger-ui.html
@@ -75,6 +75,13 @@ services:
       <<: *db
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/meditrack_notifications?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
 
+  subscription-service:
+    <<: *service
+    build: { context: subscription-service, dockerfile: ../Dockerfile }
+    environment:
+      <<: *db
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/meditrack_subscriptions?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+
   # Only the gateway is published to the host: the microservices are reachable only through it
   api-gateway:
     build: { context: api-gateway, dockerfile: ../Dockerfile }
@@ -87,6 +94,7 @@ services:
       SERVICES_RELATIVES_URL: http://relatives-service:8084
       SERVICES_MONITORING_URL: http://monitoring-service:8085
       SERVICES_NOTIFICATIONS_URL: http://notification-service:8086
+      SERVICES_SUBSCRIPTIONS_URL: http://subscription-service:8087
 
   # Angular web application (repository meditrack-frontend), served by nginx.
   # By default it is built from GitHub; to build a local copy instead:
